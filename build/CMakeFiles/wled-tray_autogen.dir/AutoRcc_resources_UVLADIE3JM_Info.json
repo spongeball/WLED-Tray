@@ -1,0 +1,26 @@
+{
+	"BUILD_DIR" : "/home/enoch/Repo/wled-tray/build/wled-tray_autogen",
+	"CMAKE_BINARY_DIR" : "/home/enoch/Repo/wled-tray/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/enoch/Repo/wled-tray/build",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/enoch/Repo/wled-tray",
+	"CMAKE_SOURCE_DIR" : "/home/enoch/Repo/wled-tray",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Unix Makefiles",
+	"INCLUDE_DIR" : "/home/enoch/Repo/wled-tray/build/wled-tray_autogen/include",
+	"INPUTS" : 
+	[
+		"/home/enoch/Repo/wled-tray/src/qml/MainPage.qml",
+		"/home/enoch/Repo/wled-tray/src/qml/main.qml"
+	],
+	"LOCK_FILE" : "/home/enoch/Repo/wled-tray/build/CMakeFiles/wled-tray_autogen.dir/AutoRcc_resources_UVLADIE3JM_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "-name", "resources" ],
+	"OUTPUT_CHECKSUM" : "UVLADIE3JM",
+	"OUTPUT_NAME" : "qrc_resources.cpp",
+	"RCC_EXECUTABLE" : "/usr/lib64/qt6/libexec/rcc",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "/home/enoch/Repo/wled-tray/build/CMakeFiles/wled-tray_autogen.dir/AutoRcc_resources_UVLADIE3JM_Used.txt",
+	"SOURCE" : "/home/enoch/Repo/wled-tray/src/resources.qrc",
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

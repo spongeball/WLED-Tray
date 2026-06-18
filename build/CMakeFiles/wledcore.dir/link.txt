@@ -1,0 +1,2 @@
+/usr/bin/ar qc lib/libwledcore.a CMakeFiles/wledcore.dir/wledcore_autogen/mocs_compilation.cpp.o CMakeFiles/wledcore.dir/src/core/wledcontroller.cpp.o CMakeFiles/wledcore.dir/src/core/mdnsdiscovery.cpp.o
+/usr/bin/ranlib lib/libwledcore.a

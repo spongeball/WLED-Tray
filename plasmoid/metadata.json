@@ -1,0 +1,20 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "you@example.com",
+                "Name": "Your Name"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Control WLED light strips from your Plasma panel",
+        "Icon": "light-on",
+        "Id": "org.kde.wled-tray",
+        "License": "GPL-3.0-or-later",
+        "Name": "WLED Controller",
+        "Version": "1.0.0",
+        "Website": "https://github.com/yourname/wled-tray"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.graphicswidget"]
+}

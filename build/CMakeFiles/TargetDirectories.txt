@@ -1,0 +1,15 @@
+/home/enoch/Repo/wled-tray/build/CMakeFiles/uninstall.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/fetch-translations.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/wledcore.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/wled-tray.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/test.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/edit_cache.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/rebuild_cache.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/list_install_components.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/install.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/install/local.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/install/strip.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/wledcore_autogen_timestamp_deps.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/wledcore_autogen.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/wled-tray_autogen_timestamp_deps.dir
+/home/enoch/Repo/wled-tray/build/CMakeFiles/wled-tray_autogen.dir

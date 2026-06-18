@@ -1,0 +1,9 @@
+# Hashes of file build rules.
+6333f9397c704e81a46f981ba7cdc7f3 CMakeFiles/fetch-translations
+4936fcdfb08507e22acc4d17107178d8 CMakeFiles/uninstall
+7269a566cfe9e99c9cf06e84814342c6 CMakeFiles/wled-tray_autogen
+7269a566cfe9e99c9cf06e84814342c6 CMakeFiles/wledcore_autogen
+25c0eb99f0dfb9303c4a818a27f8db00 releaseme
+f9d6a17390f58ecf806e8f6100fafb66 wled-tray_autogen/UVLADIE3JM/qrc_resources.cpp
+b1f1b9e152b6af2aa4abf784d4c95660 wled-tray_autogen/timestamp
+23fe6bad5c62364257fc66c0622597e6 wledcore_autogen/timestamp

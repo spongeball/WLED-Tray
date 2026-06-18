@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/enoch/Repo/wled-tray/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
