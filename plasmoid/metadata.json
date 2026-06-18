@@ -2,18 +2,18 @@
     "KPlugin": {
         "Authors": [
             {
-                "Email": "you@example.com",
-                "Name": "Your Name"
+                "Email": "mail@spongeball.xyz",
+                "Name": "spongeball"
             }
         ],
         "Category": "Utilities",
         "Description": "Control WLED light strips from your Plasma panel",
         "Icon": "light-on",
-        "Id": "org.kde.wled-tray",
+        "Id": "xyz.spongeball.wled-tray",
         "License": "GPL-3.0-or-later",
         "Name": "WLED Controller",
         "Version": "1.0.0",
-        "Website": "https://github.com/yourname/wled-tray"
+        "Website": "https://github.com/spongeball/WLED-Tray"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-Provides": ["org.kde.plasma.graphicswidget"]

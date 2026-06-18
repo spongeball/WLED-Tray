@@ -1,0 +1,65 @@
+# ── Build output ──────────────────────────────────────────────────────────────
+build
+build/
+build-*/
+builddir/
+out/
+*.o
+*.a
+*.so
+*.so.*
+moc_*.cpp
+*.moc
+ui_*.h
+qrc_*.cpp
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+.cmake/
+
+# Flatpak builder
+.flatpak-builder/
+flatpak-repo/
+repo/
+
+# ── Editors ───────────────────────────────────────────────────────────────────
+# Qt Creator
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qbs.user.*
+CMakeLists.txt.user
+
+# CLion / JetBrains
+.idea/
+cmake-build-*/
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Vim / Neovim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Kate
+.kateproject
+.kateproject.d/
+
+# Emacs
+\#*\#
+.\#*
+
+# ── OS noise ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

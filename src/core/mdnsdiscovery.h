@@ -1,26 +1,29 @@
 #pragma once
 
 #include <QObject>
+#include <QSet>
 #include <QTimer>
-#include "wledcontroller.h" // for WledDevice
+#include "wledcontroller.h"
+
+class QUdpSocket;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// MdnsDiscovery — non-blocking mDNS/Zeroconf scanner for "_wled._tcp.local".
+// MdnsDiscovery — sends a raw mDNS PTR query for "_wled._tcp.local" over UDP
+// multicast (224.0.0.251:5353) and collects responses.
 //
-// Strategy: Qt 6 provides QDnsLookup which can resolve PTR records. We query
-// "_wled._tcp.local" PTR, then for each result we resolve SRV + A records to
-// get host + port + IPv4 address.
+// Why not QDnsLookup?
+//   QDnsLookup forwards to the system stub resolver (systemd-resolved / glibc).
+//   Most resolvers do NOT perform mDNS service discovery PTR lookups; they only
+//   handle regular unicast DNS. Direct UDP multicast is the only reliable path.
 //
-// This keeps us dependency-free (no avahi/bonjour C libraries needed).
+// Why not avahi/bonjour C libraries?
+//   Zero extra dependencies — we only need Qt6::Network (already linked).
 // ─────────────────────────────────────────────────────────────────────────────
-class QDnsLookup;
-
 class MdnsDiscovery : public QObject
 {
     Q_OBJECT
 public:
     explicit MdnsDiscovery(QObject *parent = nullptr);
-
     void startDiscovery();
 
 Q_SIGNALS:
@@ -28,14 +31,11 @@ Q_SIGNALS:
     void discoveryFinished();
 
 private Q_SLOTS:
-    void onPtrLookupFinished();
-    void onSrvLookupFinished(const QString &serviceName);
+    void onReadyRead();
     void onTimeout();
 
 private:
-    void resolveSrv(const QString &serviceName);
-    void checkFinished();
-
-    QTimer  *m_timeout{nullptr};
-    int      m_pendingLookups{0};
+    QUdpSocket   *m_socket {nullptr};
+    QTimer       *m_timeout{nullptr};
+    QSet<QString> m_seen;           // dedup by IP within one scan
 };

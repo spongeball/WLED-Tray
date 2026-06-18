@@ -37,6 +37,7 @@ class WledController : public QObject
     Q_PROPERTY(QVariantList devices READ devicesVariant NOTIFY devicesChanged)
     Q_PROPERTY(bool busy READ busy NOTIFY busyChanged)
     Q_PROPERTY(QString statusMessage READ statusMessage NOTIFY statusMessageChanged)
+    Q_PROPERTY(int scrollStep READ scrollStep WRITE setScrollStep NOTIFY scrollStepChanged)
 
 public:
     explicit WledController(QObject *parent = nullptr);
@@ -47,6 +48,7 @@ public:
     QString targetIp()    const { return m_targetIp; }
     bool    busy()        const { return m_busy; }
     QString statusMessage() const { return m_statusMessage; }
+    int     scrollStep()  const { return m_scrollStep; }
 
     // Exposed to QML as a list of maps {name, address, port}.
     QVariantList devicesVariant() const;
@@ -56,6 +58,7 @@ public Q_SLOTS:
     void setPower(bool on);
     void setBrightness(int value);
     void setTargetIp(const QString &ip);
+    void setScrollStep(int value);
     void discoverDevices();
 
 Q_SIGNALS:
@@ -65,6 +68,7 @@ Q_SIGNALS:
     void devicesChanged();
     void busyChanged();
     void statusMessageChanged();
+    void scrollStepChanged();
     void requestError(const QString &message);
 
 private Q_SLOTS:
@@ -87,4 +91,5 @@ private:
     QString m_targetIp;
     bool    m_busy{false};
     QString m_statusMessage;
+    int     m_scrollStep{10};
 };

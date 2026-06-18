@@ -29,11 +29,15 @@ find_package(Qt6 REQUIRED COMPONENTS
     Quick
     QuickControls2
 )
+# SVG support is loaded at runtime via Qt's image-format plugin (qt6-qtsvg).
+# We don't need to link against Qt6::Svg at compile time for QIcon("*.svg").
+find_package(Qt6 OPTIONAL_COMPONENTS Svg)
 
 find_package(KF6 REQUIRED COMPONENTS
     CoreAddons
     I18n
     Kirigami
+    StatusNotifierItem
 )
 
 # mDNS / Zeroconf — prefer QtNetworkAuth / system avahi via dbus
@@ -69,12 +73,14 @@ target_link_libraries(wled-tray PRIVATE
     Qt6::Core
     Qt6::Gui
     Qt6::Widgets
+    Qt6::Network
     Qt6::Qml
     Qt6::Quick
     Qt6::QuickControls2
     KF6::CoreAddons
     KF6::I18n
     KF6::Kirigami
+    KF6::StatusNotifierItem
 )
 
 install(TARGETS wled-tray DESTINATION ${KDE_INSTALL_BINDIR})

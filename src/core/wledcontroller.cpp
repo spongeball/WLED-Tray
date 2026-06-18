@@ -58,6 +58,14 @@ void WledController::setTargetIp(const QString &ip)
     Q_EMIT targetIpChanged();
 }
 
+void WledController::setScrollStep(int value)
+{
+    value = qBound(1, value, 50);
+    if (m_scrollStep == value) return;
+    m_scrollStep = value;
+    Q_EMIT scrollStepChanged();
+}
+
 void WledController::discoverDevices()
 {
     m_devices.clear();

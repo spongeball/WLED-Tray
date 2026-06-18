@@ -7,7 +7,7 @@ Kirigami.ApplicationWindow {
 
     title: "WLED Controller"
     width:  Kirigami.Units.gridUnit * 22
-    height: Kirigami.Units.gridUnit * 22
+    height: Kirigami.Units.gridUnit * 26
     minimumWidth:  width
     minimumHeight: height
     maximumWidth:  width

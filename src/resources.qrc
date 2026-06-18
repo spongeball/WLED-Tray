@@ -2,5 +2,6 @@
     <qresource prefix="/">
         <file>qml/main.qml</file>
         <file>qml/MainPage.qml</file>
+        <file>icons/wled-tray.svg</file>
     </qresource>
 </RCC>

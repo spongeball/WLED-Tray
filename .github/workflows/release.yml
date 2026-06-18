@@ -1,0 +1,77 @@
+name: Release
+
+# Triggered by pushing a version tag: git tag v1.0.0 && git push --tags
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  flatpak:
+    name: Build Flatpak & Publish Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # needed to create GitHub Releases
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # The KDE SDK is several GB; caching it cuts repeat build times from
+      # ~15 min down to ~2 min.
+      - name: Cache Flatpak SDK
+        id: cache-sdk
+        uses: actions/cache@v4
+        with:
+          path: /var/lib/flatpak
+          key: flatpak-kde-platform-6.8
+
+      - name: Install Flatpak tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y flatpak flatpak-builder
+
+      - name: Add Flathub remote
+        run: |
+          sudo flatpak remote-add --if-not-exists flathub \
+            https://dl.flathub.org/repo/flathub.flatpakrepo
+
+      - name: Install KDE Platform SDK
+        if: steps.cache-sdk.outputs.cache-hit != 'true'
+        run: |
+          sudo flatpak install -y --noninteractive flathub \
+            org.kde.Platform//6.8 \
+            org.kde.Sdk//6.8
+
+      - name: Build Flatpak bundle
+        run: |
+          sudo flatpak-builder \
+            --force-clean \
+            --repo=flatpak-repo \
+            builddir \
+            flatpak/xyz.spongeball.wled-tray.yml
+
+          sudo flatpak build-bundle \
+            flatpak-repo \
+            wled-tray-${{ github.ref_name }}.flatpak \
+            xyz.spongeball.wled-tray
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "WLED Tray ${{ github.ref_name }}"
+          body: |
+            ## Install
+
+            1. Download `wled-tray-${{ github.ref_name }}.flatpak` below.
+            2. Run:
+            ```bash
+            flatpak install wled-tray-${{ github.ref_name }}.flatpak
+            flatpak run xyz.spongeball.wled-tray
+            ```
+
+            Requires KDE Plasma 6 and a WLED device on your LAN.
+
+            ---
+            **Build from source:** see [README](https://github.com/spongeball/WLED-Tray#build-from-source)
+          files: wled-tray-${{ github.ref_name }}.flatpak
+          fail_on_unmatched_files: true
